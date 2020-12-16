@@ -139,7 +139,7 @@ Install dependencies
 `sudo pip3 install adafruit-circuitpython-ssd1306`
 
 edit your `~pi/stats.py`
-insert [code](https://learn.adafruit.com/adafruit-pioled-128x32-mini-oled-for-raspberry-pi/usage#) save and exit. 
+insert [code](https://learn.adafruit.com/pages/15678/elements/3024322/download) save and exit. 
 
 Try to get it work `sudo python3 ~/stats.py`. Now your OLED screen will appear IP adress, cpu, memory and storage usage. If not - maybe hardware issue
 
