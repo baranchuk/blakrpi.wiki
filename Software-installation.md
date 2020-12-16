@@ -82,6 +82,54 @@ New kernel installed, time to reboot
 
 `sudo reboot`
 
+## Keyboard setup
+
 Now you can follow [manual](http://www.blakrpi.com/index.php/2020/08/04/keyboard-mapping/) to get your keyboard work. Just one thing more - you need to add `dtoverlay=tca8418` string at your `/boot/config.txt` after overlays compiling, before reboot and test your keys.
 
 
+## TFT Screen setup
+
+Install dependencies
+
+`sudo apt-get install cmake git`
+
+get and compile driver
+
+`git clone https://github.com/juj/fbcp-ili9341.git`
+
+`cd fbcp-ili9341`
+
+`mkdir build`
+
+`cd build`
+
+`cmake -DILI9341=ON -DGPIO_TFT_DATA_CONTROL=24 -DGPIO_TFT_RESET_PIN=25 -DSPI_BUS_CLOCK_DIVISOR=6 -DDISPLAY_ROTATE_180_DEGREES=ON -DSTATISTICS=number0  ..`
+
+`make -j`
+
+test driver
+
+`sudo ./fbcp-ili9341`
+
+Now your tft screen appear console. If not - find your hardware issue. To start it on boot edit your `/etc/rc.local` file and insert before exit 0 at end of file `sudo /home/pi/fbcp-ili9341/build/fbcp-ili9341 &` and save it.
+
+add to your `/boot/config.txt` to fix screen resolution and size
+
+`hdmi_group=2`
+`hdmi_mode=87`
+`hdmi_cvt=320 240 60 1 0 0 0`
+`hdmi_force_hotplug=1`
+
+
+After rebooting log messages appear on boot and you can log on to your BlakRPI at it screen and keyboard. 
+I dont like RPI logo and non-critical boot messages, so if your want to get clear boot edit your `/boot/cmdline.txt`
+Replace `console=tty1` by `console=tty3` to redirect boot messages to the third console,
+add `loglevel=3` to disable non-critical kernel log messages,
+add `logo.nologo` to disable RPI logo.
+
+
+## Oled setup
+
+
+
+## Audio setup
