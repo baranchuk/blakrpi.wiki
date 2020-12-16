@@ -130,6 +130,22 @@ add `logo.nologo` to disable RPI logo.
 
 ## Oled setup
 
+At this section I use [Adafruit PiOLED manual](https://learn.adafruit.com/adafruit-pioled-128x32-mini-oled-for-raspberry-pi/usage).
 
+Install dependencies
+
+`sudo apt-get install python3-pip python3-pil`
+
+`sudo pip3 install adafruit-circuitpython-ssd1306`
+
+edit your `~pi/stats.py`
+insert [code](https://learn.adafruit.com/adafruit-pioled-128x32-mini-oled-for-raspberry-pi/usage#) save and exit. 
+
+Try to get it work `sudo python3 ~/stats.py`. Now your OLED screen will appear IP adress, cpu, memory and storage usage. If not - maybe hardware issue
+
+To start it on boot edit your `/etc/rc.local` file and insert before exit 0 at end of file `sudo python3 /home/pi/stats.py &` and save it.
 
 ## Audio setup
+
+At this section I use [Waveshare driver](https://github.com/waveshare/WM8960-Audio-HAT). Now audio output works well, but recording have an issue. Need time to get it work. In progress now
+
