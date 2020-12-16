@@ -12,13 +12,11 @@ Find IP of your BlakRPI at your network. You can do it via your router interface
 
 Open terminal, ssh onto your BlakRPI
 
-`ssh pi@[your_BlackRPI_IP]`
+```bash
+ssh pi@[your_BlackRPI_IP]
+```
 
-default credentials
-user:pi
-password:raspberry
-
-Now you can change password using `passwd` command
+> You can change default credentials (user:pi password:raspberry) with `passwd` command
 
 Run [configuration utility](https://www.raspberrypi.org/documentation/configuration/raspi-config.md)
 
